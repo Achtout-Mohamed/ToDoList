@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier la tâche{% endblock %}
+
+{% block content %}
+<div class="edit-section">
+    <div class="edit-header">
+        <h2>Modifier la tâche</h2>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Retour</a>
+    </div>
+
+    <div class="edit-form-container">
+        <form action="{{ url_for('edit', task_id=task.id) }}" method="post" id="editTaskForm">
+            <div class="form-group">
+                <label for="taskTitle">Titre de la tâche</label>
+                <input 
+                    type="text" 
+                    name="title" 
+                    id="taskTitle" 
+                    value="{{ task.title }}" 
+                    class="form-input"
+                    required>
+                <span class="error-message" id="titleError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="taskPriority">Priorité</label>
+                <select name="priority" id="taskPriority" class="form-select">
+                    <option value="basse" {% if task.priority == 'basse' %}selected{% endif %}>Priorité Basse</option>
+                    <option value="normale" {% if task.priority == 'normale' %}selected{% endif %}>Priorité Normale</option>
+                    <option value="haute" {% if task.priority == 'haute' %}selected{% endif %}>Priorité Haute</option>
+                </select>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

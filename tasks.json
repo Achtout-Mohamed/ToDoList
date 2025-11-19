@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "learn flask",
+    "done": true,
+    "priority": "haute"
+  },
+  {
+    "id": 2,
+    "title": "posting",
+    "done": true,
+    "priority": "normale"
+  },
+  {
+    "id": 3,
+    "title": "by vandal skin",
+    "done": false,
+    "priority": "basse"
+  }
+]

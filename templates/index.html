@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="task-section">
+    <div class="add-task-form">
+        <h2>Ajouter une nouvelle tâche</h2>
+        <form action="{{ url_for('add') }}" method="post" id="addTaskForm">
+            <div class="form-group">
+                <input 
+                    type="text" 
+                    name="title" 
+                    id="taskTitle" 
+                    placeholder="Que devez-vous faire ?" 
+                    class="form-input"
+                    required>
+                <span class="error-message" id="titleError"></span>
+            </div>
+            
+            <div class="form-group">
+                <select name="priority" id="taskPriority" class="form-select">
+                    <option value="basse">Priorité Basse</option>
+                    <option value="normale" selected>Priorité Normale</option>
+                    <option value="haute">Priorité Haute</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <span>+ Ajouter la tâche</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="search-section">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder=" Rechercher une tâche..." 
+            class="search-input">
+    </div>
+
+    <div class="tasks-container">
+        <h2>Mes tâches</h2>
+        
+        {% if tasks %}
+            <div class="task-stats">
+                <span>Total: <strong>{{ tasks|length }}</strong></span>
+                <span>Terminées: <strong>{{ tasks|selectattr('done')|list|length }}</strong></span>
+                <span>En cours: <strong>{{ tasks|rejectattr('done')|list|length }}</strong></span>
+            </div>
+
+            <ul class="task-list" id="taskList">
+                {% for task in tasks %}
+                <li class="task-item priority-{{ task.priority }} {% if task.done %}task-done{% endif %}" data-task-title="{{ task.title|lower }}">
+                    <div class="task-content">
+                        <div class="task-checkbox">
+                            <a href="{{ url_for('done', task_id=task.id) }}" class="checkbox-link">
+                                {% if task.done %}
+                                    <span class="checkbox checked">✓</span>
+                                {% else %}
+                                    <span class="checkbox"></span>
+                                {% endif %}
+                            </a>
+                        </div>
+                        
+                        <div class="task-info">
+                            <span class="task-title {% if task.done %}done-text{% endif %}">
+                                {{ task.title }}
+                            </span>
+                            <span class="task-priority-badge badge-{{ task.priority }}">
+                                {{ task.priority }}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-actions">
+                        <a href="{{ url_for('edit', task_id=task.id) }}" class="btn-icon btn-edit" title="Modifier">
+                            EDIT
+                        </a>
+                        <a href="{{ url_for('delete', task_id=task.id) }}" 
+                           class="btn-icon btn-delete" 
+                           onclick="return confirmDelete(event, '{{ task.title }}')" 
+                           title="Supprimer">
+                            DELETE
+                        </a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <h3>Aucune tâche pour le moment</h3>
+                <p>Ajoutez votre première tâche pour commencer !</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
